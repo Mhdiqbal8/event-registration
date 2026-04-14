@@ -1,0 +1,263 @@
+:root {
+  --brand-blue: #3b82f6;
+}
+
+body {
+  background-color: #f8fafc;
+}
+
+/* Container utama card */
+.event-card {
+  max-width: 900px;
+  /* height: 400px; */
+  border-radius: 2rem;
+  overflow: hidden;
+  border: none;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+/* Area gambar dan Clip Path */
+.event-image-container {
+  position: relative;
+  width: 100%;
+  height: 400px; /* Tinggi tetap atau bisa gunakan aspect-ratio */
+  background-color: #000;
+  /* Membuat potongan melengkung di bawah tengah */
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    calc(50% + 60px) 100%,
+    calc(50% + 60px) calc(100% - 35px),
+    calc(50% - 60px) calc(100% - 35px),
+    calc(50% - 60px) 100%,
+    0 100%
+  );
+  transition: transform 0.5s ease;
+}
+
+.event-card:hover .event-image-container {
+  transform: scale(1.03);
+}
+
+.event-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+}
+
+/* Overlay Gradient */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(15, 23, 42, 0.9),
+    rgba(15, 23, 42, 0.4),
+    rgba(88, 28, 135, 0.8)
+  );
+  opacity: 0.85;
+}
+
+/* Badge Custom */
+.badge-upcoming {
+  background: rgba(59, 130, 246, 0.2);
+  color: var(--brand-blue);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  backdrop-filter: blur(4px);
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Navigasi di bawah */
+.nav-controls {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.btn-nav {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s;
+}
+
+.btn-nav:hover {
+  background-color: #f8f9fa;
+  transform: translateY(-2px);
+}
+
+/* Dot animasi */
+.dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--brand-blue);
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 10px var(--brand-blue);
+}
+
+/* ------------ coutdown ------------ */
+
+.countdown-section {
+  padding: 100px 0;
+}
+
+.sub-title {
+  color: #7d5fff; /* Warna ungu untuk teks kecil di atas */
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* Styling Kotak Countdown */
+.countdown-box {
+  background: linear-gradient(145deg, #2a224a, #1a1436);
+  border-radius: 15px;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.countdown-number {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 0;
+  color: #fff;
+}
+
+.countdown-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #a0a0a0;
+  margin-top: 15px;
+  display: block;
+}
+
+.separator {
+  font-size: 2rem;
+  color: #7d5fff;
+  font-weight: bold;
+  padding-top: 15px;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 576px) {
+  .countdown-box {
+    width: 80px;
+    height: 80px;
+  }
+  .countdown-number {
+    font-size: 1.8rem;
+  }
+}
+
+/* ----- section form ----- */
+
+.registration {
+  margin-top: 10%;
+}
+/* Merapikan label */
+.form-label {
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 8px;
+}
+
+.text-danger-star {
+  color: #e74c3c;
+  margin-left: 3px;
+}
+
+/* Styling Input agar mirip dengan gambar */
+.form-control,
+.form-select {
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  color: #666;
+}
+
+.form-control::placeholder {
+  color: #bfbfbf;
+}
+
+/* Input Group untuk Phone Number */
+.input-group-text {
+  background-color: transparent;
+  border-right: none;
+  color: #444;
+  font-weight: 500;
+  border-radius: 8px 0 0 8px;
+}
+
+.phone-input {
+  border-left: none;
+}
+
+/* Tombol Register */
+.btn-register {
+  /* background-color: #f0653d; */
+  background-color: #7d5fff;
+  border: none;
+  padding: 12px 0;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  width: 100%;
+  max-width: 400px;
+  color: white;
+  transition: background 0.3s;
+}
+
+.btn-register:hover {
+  background-color: #7355fa;
+  color: white;
+}
+
+/* Checkbox custom */
+.form-check-input:checked {
+  background-color: #f0653d;
+  border-color: #f0653d;
+}
+
+.social-icons i {
+  font-size: 1.2rem;
+  margin: 0 8px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.bi-twitter-x {
+  color: #1da1f2;
+}
+.bi-facebook {
+  color: #1877f2;
+}
+.bi-linkedin {
+  color: #0a66c2;
+}
