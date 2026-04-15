@@ -79,8 +79,22 @@
                   >
                   <input
                     type="text"
+                    name="fullName"
                     class="form-control"
                     placeholder="Enter your Full name"
+                  />
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label"
+                    >City
+                    <span class="text-danger-star">*</span></label
+                  >
+                  <input
+                    type="text"
+                    name="city"
+                    class="form-control"
+                    placeholder="Enter your city!"
                   />
                 </div>
 
@@ -91,6 +105,7 @@
                   >
                   <input
                     type="email"
+                    name="email"
                     class="form-control"
                     placeholder="Enter your email address"
                   />
@@ -98,75 +113,31 @@
 
                 <div class="col-md-6">
                   <label class="form-label"
-                    >Phone number <span class="text-danger-star">*</span></label
+                    >Gender
+                    <span class="text-danger-star">*</span></label
+                  >
+                  <select class="form-select text-muted" name="gender">
+                    <option selected disabled>Select your gender</option>
+                    <option value="1">Men</option>
+                    <option value="2">Woman</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label"
+                    >Number Phone <span class="text-danger-star">*</span></label
                   >
                   <div class="input-group">
-                    <span class="input-group-text">+1</span>
+                    <span class="input-group-text">+62</span>
                     <input
                       type="text"
+                      name="phoneNumber"
                       class="form-control phone-input"
                       placeholder="Enter your Phone number"
                     />
                   </div>
                 </div>
 
-                <div class="col-md-6">
-                  <label class="form-label">Company name</label>
-                  <input
-                    type="text"
-                    class="form-control"
-                    placeholder="Enter your company name"
-                  />
-                </div>
-
-                <div class="col-md-6">
-                  <label class="form-label"
-                    >Attendee Category
-                    <span class="text-danger-star">*</span></label
-                  >
-                  <select class="form-select text-muted">
-                    <option selected disabled>Select your category</option>
-                    <option value="1">Speaker</option>
-                    <option value="2">Participant</option>
-                  </select>
-                </div>
-
-                <div class="col-md-6">
-                  <label class="form-label"
-                    >Sessions <span class="text-danger-star">*</span></label
-                  >
-                  <select class="form-select text-muted">
-                    <option selected disabled>
-                      Select your preferred session
-                    </option>
-                    <option value="1">Morning Session</option>
-                    <option value="2">Afternoon Session</option>
-                  </select>
-                </div>
-
-                <div class="col-md-6">
-                  <label class="form-label"
-                    >Accommodation needs
-                    <span class="text-danger-star">*</span></label
-                  >
-                  <select class="form-select text-muted">
-                    <option selected disabled>Select your answer</option>
-                    <option value="yes">Yes</option>
-                    <option value="no">No</option>
-                  </select>
-                </div>
-
-                <div class="col-md-6">
-                  <label class="form-label"
-                    >Accessibility requests
-                    <span class="text-danger-star">*</span></label
-                  >
-                  <select class="form-select text-muted">
-                    <option selected disabled>Select your answer</option>
-                    <option value="1">None</option>
-                    <option value="2">Wheelchair Access</option>
-                  </select>
-                </div>
               </div>
 
               <div class="mt-4">
