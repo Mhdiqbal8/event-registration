@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Daftar Data Spreadsheet</title>
+    <style>
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+      }
+      th {
+        background-color: #f2f2f2;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Data dari Spreadsheet</h2>
+    <div id="loading">Memuat data...</div>
+
+    <table id="dataTable" style="display: none">
+      <thead>
+        <tr>
+          <th>Nama Lengkap</th>
+          <th>Kota</th>
+          <th>Gender</th>
+          <th>Email</th>
+          <th>No. HP</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+
+    <script src="assets/js/index.js"></script>
+    <script>
+      loadData();
+    </script>
+  </body>
+</html>
