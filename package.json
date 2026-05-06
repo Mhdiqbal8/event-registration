@@ -2,12 +2,13 @@
   "name": "event-registration",
   "module": "index.ts",
   "type": "module",
-   "scripts": {
+  "scripts": {
     "dev": "vite",
     "start": "vite"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "vite": "^8.0.10"
   },
   "peerDependencies": {
     "typescript": "^5.0.0"

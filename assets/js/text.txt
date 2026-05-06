@@ -1,0 +1,101 @@
+
+// Api reusable
+// const API_URL =
+//   "https://script.google.com/macros/s/AKfycbza0OIfZ_R3hT2If8IR-Jma4TApkgXK5wm7_oEaLElGmtYCWH9rVjf-Szab2MkMIG_r1Q/exec";
+
+// async function fetchData(url = API_URL) {
+//   try {
+//     const res = await fetch(url);
+
+//     if (!res.ok) throw new Error("Fetch gagal");
+
+//     return await res.json();
+//   } catch (err) {
+//     console.error("API Error:", err);
+//     return [];
+//   }
+// }
+
+// function processGenderData(data) {
+//   let pria = 0;
+//   let wanita = 0;
+
+//   data.forEach((item) => {
+//     if (item.gender == 1) pria++;
+//     else if (item.gender == 2) wanita++;
+//   });
+
+//   return {
+//     labels: ["Pria", "Wanita"],
+//     values: [pria, wanita],
+//   };
+// }
+
+// class ChartManager {
+//   constructor(ctx) {
+//     this.ctx = ctx;
+//     this.chart = null;
+//   }
+
+//   renderPie(labels, data) {
+//     if (this.chart) {
+//       this.chart.data.labels = labels;
+//       this.chart.data.datasets[0].data = data;
+//       this.chart.update();
+//       return;
+//     }
+
+//     this.chart = new Chart(this.ctx, {
+//       type: "pie",
+//       data: {
+//         labels: labels,
+//         datasets: [
+//           {
+//             label: "Jumlah Peserta",
+//             data: data,
+//             backgroundColor: ["rgb(54, 162, 235)", "rgb(255, 99, 132)"],
+//           },
+//         ],
+//       },
+//       options: {
+//         responsive: true,
+//       },
+//     });
+//   }
+
+//   destroy() {
+//     if (this.chart) {
+//       this.chart.destroy();
+//       this.chart = null;
+//     }
+//   }
+// }
+
+// async function initChart() {
+//   const canvas = document.getElementById("myPieChart");
+
+//   if (!canvas) {
+//     console.error("Canvas tidak ditemukan");
+//     return;
+//   }
+
+//   const chart = new ChartManager(canvas);
+
+//   async function load() {
+//     const rawData = await fetchData();
+//     const processed = processGenderData(rawData);
+
+//     chart.renderPie(processed.labels, processed.values);
+//   }
+
+//   // load pertama
+//   await load();
+
+//   // auto refresh tiap 5 detik
+//   setInterval(load, 5000);
+
+//   // optional: expose ke global buat manual trigger
+//   window.refreshChart = load;
+// }
+
+// document.addEventListener("DOMContentLoaded", initChart);

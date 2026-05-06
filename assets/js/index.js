@@ -1,3 +1,5 @@
+import { isConstructorDeclaration } from "typescript";
+
 // GUNAKAN URL TERBARU DARI GOOGLE APPS SCRIPT ANDA
 const scriptURL =
   "https://script.google.com/macros/s/AKfycbza0OIfZ_R3hT2If8IR-Jma4TApkgXK5wm7_oEaLElGmtYCWH9rVjf-Szab2MkMIG_r1Q/exec";
@@ -62,6 +64,8 @@ async function loadData() {
     if (!response.ok) throw new Error("Respon network tidak ok");
 
     const data = await response.json();
+
+    // console.log(data);
     tableBody.innerHTML = "";
 
     data.forEach((item) => {
